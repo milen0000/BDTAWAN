@@ -1,0 +1,99 @@
+body {
+    font-family: 'Mali', cursive; /* ใช้ 'cursive' เป็นฟอนต์สำรองสำหรับฟอนต์ลายมือ */
+    background-color: #fce4ec; /* สีชมพูอ่อนกว่าเดิม */
+    color: #4a4a4a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* ซ่อน scrollbar ถ้ามี */
+}
+
+.intro-container {
+    text-align: center;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    padding: 40px 60px;
+    position: relative;
+    transform: scale(0.95); /* ทำให้ดูเหมือนลอยเล็กน้อย */
+    animation: fadeInScale 1.5s forwards;
+}
+
+.intro-container h1 {
+    color: #e91e63; /* สีชมพูเข้ม */
+    font-size: 3.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.cake-animation {
+    /* คุณยังคงกำหนดขนาดและระยะห่างสำหรับพื้นที่ของรูปได้ */
+    width: 300px; /* หรือตามขนาดที่เหมาะสมกับ GIF ของคุณ */
+    height: 300px; /* หรือตามขนาดที่เหมาะสมกับ GIF ของคุณ */
+    margin: 0 auto 40px auto;
+    display: flex; /* ใช้ flexbox เพื่อจัดรูปภาพให้อยู่ตรงกลาง */
+    justify-content: center;
+    align-items: center;
+}
+
+.cake-animation img {
+    max-width: 100%; /* ทำให้รูปภาพไม่ล้นขอบ */
+    max-height: 100%; /* ทำให้รูปภาพไม่ล้นขอบ */
+    display: block; /* ลบช่องว่างใต้รูปภาพ */
+}
+
+/* ถ้าต้องการ animation ให้ GIF เด้งๆ ด้วย */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.cake-animation img {
+    /* ...โค้ดข้างบน... */
+    animation: bounce 2s infinite ease-in-out; /* เพิ่ม animation ให้รูป GIF */
+}
+
+
+.blow-button {
+    display: inline-block;
+    
+    background-color: #ff69b4; /* Hot Pink */
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.8em;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 15px rgba(255, 105, 180, 0.4);
+}
+
+.blow-button:hover {
+    background-color: #e91e63; /* Darker Pink */
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 20px rgba(255, 105, 180, 0.6);
+}
+
+/* Animations */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.02); }
+}
+
+@keyframes flicker {
+    0%, 100% { transform: translateX(-50%) rotate(-5deg) scale(1); opacity: 1; }
+    50% { transform: translateX(-50%) rotate(5deg) scale(0.95); opacity: 0.8; }
+}

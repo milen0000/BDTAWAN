@@ -1,0 +1,206 @@
+body {
+    font-family: 'Mali', cursive; /* ใช้ 'cursive' เป็นฟอนต์สำรองสำหรับฟอนต์ลายมือ */
+    background-color: #ffe4e1; /* สีชมพูอ่อน (Misty Rose) */
+    color: #4a4a4a;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+header h1 {
+    color: #ff69b4; /* สีชมพูเข้ม (Hot Pink) */
+    font-size: 3em;
+    margin-bottom: 5px;
+    animation: bounce 1s infinite alternate; /* เพิ่ม Animation เล็กน้อย */
+}
+
+.subtitle {
+    font-style: italic;
+    color: #ffb6c1; /* สีชมพูอ่อน (Light Pink) */
+    font-size: 1.2em;
+}
+
+section {
+    margin: 40px 0;
+    padding: 20px;
+    border-top: 2px dashed #ffb6c1;
+}
+
+section h2 {
+    color: #ff69b4;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #ffeeee;
+    display: inline-block;
+}
+
+#message p {
+    font-size: 1.1em;
+    padding: 10px 0;
+}
+
+.signature {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #c71585; /* สีม่วงแดง (Medium Violet Red) */
+}
+
+.sub-photos-container {
+    display: flex; /* เปิดใช้งาน Flexbox เพื่อเรียงแนวนอน */
+    justify-content: space-between; /* กระจายรูปภาพออกจากกัน */
+    align-items: center;
+    gap: 5px; /* ระยะห่างเล็กน้อยระหว่างรูปย่อย */
+    margin: 0 5px 10px 5px; /* จัดระยะห่างจากขอบกรอบ item */
+}
+
+/* ปรับขนาดของรูปภาพย่อยภายในกรอบนั้นๆ */
+.sub-photos-container img {
+    /* **สำคัญ:** ยกเลิกการตั้งค่าความสูงคงที่จาก .gallery-item img เดิม */
+    /* และกำหนดความกว้างให้แต่ละรูปย่อยกินพื้นที่เกือบครึ่ง */
+    width: 50%; 
+    height: 150px; /* ลดความสูงลงเล็กน้อยให้ดูพอดีกับรูปย่อย */
+    object-fit: cover;
+    border-radius: 8px; /* ทำให้มุมโค้งมนเล็กน้อย */
+    
+    /* ลบขอบ/เส้นใต้ที่ไม่จำเป็นออก */
+    border-bottom: none !important; 
+    margin-bottom: 0 !important;
+}
+
+/* แก้ไข .gallery-item img เดิม ให้รองรับเฉพาะรูปภาพเดี่ยว */
+/* คุณต้องตรวจสอบว่าโค้ดเดิมของคุณมีอะไรกำหนดไว้บ้าง */
+.gallery-item img {
+    /* ถ้าเป็นรูปเดี่ยว ให้ใช้การตั้งค่าเดิม */
+    /* แต่ถ้าอยู่ภายใน .sub-photos-container จะถูก override ด้วยโค้ดข้างบน */
+    max-width: 100%; 
+    height: 200px; /* ความสูงเดิมสำหรับรูปเดี่ยว */
+    object-fit: cover; 
+    display: block; 
+    border-bottom: 2px solid #ffb6c1; 
+    margin-bottom: 10px;
+}
+
+/* แก้ไข .gallery-item img เดิม ให้รองรับเฉพาะรูปภาพเดี่ยว */
+/* คุณต้องตรวจสอบว่าโค้ดเดิมของคุณมีอะไรกำหนดไว้บ้าง */
+.gallery-item img {
+    /* ถ้าเป็นรูปเดี่ยว ให้ใช้การตั้งค่าเดิม */
+    /* แต่ถ้าอยู่ภายใน .sub-photos-container จะถูก override ด้วยโค้ดข้างบน */
+    max-width: 100%; 
+    height: 200px; /* ความสูงเดิมสำหรับรูปเดี่ยว */
+    object-fit: cover; 
+    display: block; 
+    border-bottom: 2px solid #ffb6c1; 
+    margin-bottom: 10px;
+}
+.gallery-wrapper {
+    display: flex; /* เปิดใช้งาน Flexbox ที่นี่แทน */
+    flex-wrap: wrap; /* อนุญาตให้ขึ้นบรรทัดใหม่ได้ */
+    justify-content: center; /* จัดกึ่งกลางรูปภาพในแถว */
+    gap: 15px; /* ระยะห่างระหว่างรูปภาพ */
+    margin-top: 20px; /* เพิ่มระยะห่างใต้หัวข้อ */
+}
+
+/* คุณสมบัติของ .gallery-item ยังคงเดิม แต่เอา margin-top ออก */
+.gallery-item {
+    width: 30%; 
+    min-width: 250px; 
+    max-width: 300px; 
+    /* **ลบ margin-top ที่เคยใส่ใน gallery-item ออก** */
+    
+    background-color: #fff;
+    border: 3px solid #ffb6c1;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden; 
+    text-align: center;
+    padding-bottom: 10px; 
+    transition: transform 0.3s ease; 
+}
+/* ... โค้ดส่วนอื่นๆ ของ .gallery-item ยังคงอยู่ ... */
+.gallery-item {
+    width: 30%; 
+    min-width: 250px; 
+    max-width: 300px; 
+
+    background-color: #fff;
+    border: 3px solid #ffb6c1;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden; 
+    text-align: center;
+    padding-bottom: 10px; 
+    transition: transform 0.3s ease; 
+    
+    /* **************************************** */
+    /* ** เพิ่ม/ปรับ margin-top ถ้าจำเป็น ** */
+    /* **************************************** */
+    margin-top: 15px; /* เพิ่มระยะห่างด้านบนเล็กน้อยจากหัวข้อ */
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px) scale(1.02); 
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.gallery-item img {
+    max-width: 100%; 
+    height: 200px; /* กำหนดความสูงคงที่เพื่อให้รูปภาพเรียงเท่ากัน */
+    object-fit: cover; /* ครอบคลุมพื้นที่โดยไม่บิดเบี้ยว */
+    display: block; 
+    border-bottom: 2px solid #ffb6c1; 
+    margin-bottom: 10px;
+}
+
+.gallery-item p {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0 10px; 
+}
+
+/* 🎯 ทำให้มีแค่ 1 รูปต่อแถวบนมือถือ (Responsive) */
+@media (max-width: 768px) {
+    .gallery-item {
+        width: 90%; /* กินพื้นที่เกือบเต็มจอสำหรับมือถือ */
+        max-width: none;
+    }
+}
+
+/* ปุ่ม */
+button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #e55a9b;
+}
+
+footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #ffb6c1;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+/* Keyframe Animation */
+@keyframes bounce {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
